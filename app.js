@@ -92,7 +92,14 @@ languageToggle.addEventListener("click",()=>{
 });
 const zoom=document.querySelector("#zoom"), zoomValue=document.querySelector("#zoomValue");
 function flowFont(v){const points=[[1,8],[25,13.3],[50,18.89],[100,30]];for(let i=1;i<points.length;i++){if(v<=points[i][0]){const [x0,y0]=points[i-1],[x1,y1]=points[i];return y0+(v-x0)*(y1-y0)/(x1-x0);}}return 30;}
-zoom.addEventListener("input",()=>{const v=Number(zoom.value);zoomValue.textContent=v+"%";document.documentElement.style.setProperty("--flow-size",flowFont(v).toFixed(2)+"px");});
+zoom.addEventListener("input",()=>{
+  const v=Number(zoom.value);
+  const flowSize=flowFont(v);
+  const defaultFlowSize=flowFont(60);
+  zoomValue.textContent=v+"%";
+  document.documentElement.style.setProperty("--flow-size",flowSize.toFixed(2)+"px");
+  document.documentElement.style.setProperty("--text-scale",(flowSize/defaultFlowSize).toFixed(4));
+});
 
 const resolutionSelect=document.querySelector("#resolutionSelect");
 const resolutionStatus=document.querySelector("#resolutionStatus");
@@ -128,6 +135,23 @@ resolutionSelect.addEventListener("change",()=>{
 });
 window.addEventListener("resize",()=>{
   if(resolutionSelect.value==="auto")applyResolutionPreference("auto");
+});
+
+// Optional desktop-PC layout on mobile devices; the preference is remembered.
+const desktopViewToggle=document.querySelector("#desktopViewToggle");
+const desktopViewStorageKey="bakingbook-desktop-view";
+function applyDesktopView(enabled){
+  document.documentElement.classList.toggle("desktop-view",enabled);
+  desktopViewToggle.setAttribute("aria-pressed",String(enabled));
+  desktopViewToggle.textContent=enabled?"📱 Mobile":"🖥 Desktop";
+  desktopViewToggle.title=enabled
+    ?"Przełącz na widok mobilny"
+    :"Przełącz na widok Desktop PC";
+  localStorage.setItem(desktopViewStorageKey,enabled?"on":"off");
+}
+applyDesktopView(localStorage.getItem(desktopViewStorageKey)==="on");
+desktopViewToggle.addEventListener("click",()=>{
+  applyDesktopView(!document.documentElement.classList.contains("desktop-view"));
 });
 
 const recipeTitle=document.querySelector("#recipeTitle"), seasonTag=document.querySelector("#seasonTag"), recipeGrid=document.querySelector("#recipeGrid");

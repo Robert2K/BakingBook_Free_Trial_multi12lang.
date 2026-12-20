@@ -16,7 +16,6 @@
     <div class="zoom-box">
       <label for="zoom"><span data-i18n="zoom">Zoom</span> <b id="zoomValue">60%</b></label>
       <input id="zoom" type="range" min="1" max="100" value="60">
-      <small data-i18n="zoomNote">Zmienia wielkość tekstu przesuwającego się u góry.</small>
     </div>
     <div class="resolution-box">
       <label for="resolutionSelect">Resolution</label>
@@ -29,6 +28,7 @@
       </select>
       <small id="resolutionStatus" aria-live="polite">Automatic profile for this device</small>
     </div>
+    <button class="desktop-view-toggle" id="desktopViewToggle" type="button" aria-pressed="false" title="Pokaż układ Desktop PC na telefonie">🖥 Desktop</button>
     <section class="language-panel" id="languagePanel">
       <div class="language-current-row">
         <span class="language-globe">🌐</span>
@@ -107,7 +107,7 @@
   </main>
 
   <footer>
-    <div class="footer-main"><span>© 2026 Robert Kroll</span><span class="version">version: 0.1</span>
+    <div class="footer-main"><span>© 2026 Robert Kroll</span><span class="version">version: 0.2</span>
       <a class="linkedin" href="https://www.linkedin.com/in/robert-kroll-41583727b/" target="_blank" rel="noopener noreferrer">in&nbsp; LinkedIn</a>
     </div>
     <button class="top-button" id="topButton">↑ TOP ↑</button>
