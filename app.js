@@ -93,6 +93,43 @@ languageToggle.addEventListener("click",()=>{
 const zoom=document.querySelector("#zoom"), zoomValue=document.querySelector("#zoomValue");
 function flowFont(v){const points=[[1,8],[25,13.3],[50,18.89],[100,30]];for(let i=1;i<points.length;i++){if(v<=points[i][0]){const [x0,y0]=points[i-1],[x1,y1]=points[i];return y0+(v-x0)*(y1-y0)/(x1-x0);}}return 30;}
 zoom.addEventListener("input",()=>{const v=Number(zoom.value);zoomValue.textContent=v+"%";document.documentElement.style.setProperty("--flow-size",flowFont(v).toFixed(2)+"px");});
+
+const resolutionSelect=document.querySelector("#resolutionSelect");
+const resolutionStatus=document.querySelector("#resolutionStatus");
+const resolutionStorageKey="bakingbook-resolution";
+const resolutionLabels={ "720p":"720p (HD)", "2k":"2K / QHD", "4k":"4K / UHD", "8k":"8K / UHD-2" };
+function detectRecommendedResolution(){
+  const dpr=window.devicePixelRatio||1;
+  const sw=Math.max(window.screen?.width||0,window.innerWidth||0);
+  const sh=Math.max(window.screen?.height||0,window.innerHeight||0);
+  const physicalLong=Math.max(sw,sh)*dpr;
+  const physicalShort=Math.min(sw,sh)*dpr;
+  if(physicalLong>=7680 && physicalShort>=4320)return "8k";
+  if(physicalLong>=3840 && physicalShort>=2160)return "4k";
+  if(physicalLong>=2560 && physicalShort>=1440)return "2k";
+  return "720p";
+}
+function applyResolutionPreference(value){
+  const active=value==="auto"?detectRecommendedResolution():value;
+  document.documentElement.dataset.resolution=active;
+  const autoOption=resolutionSelect.querySelector('option[value="auto"]');
+  autoOption.textContent="Auto (recommended: "+resolutionLabels[detectRecommendedResolution()]+")";
+  resolutionStatus.textContent=value==="auto"
+    ?"Automatic profile for this device: "+resolutionLabels[active]
+    :"Saved preference: "+resolutionLabels[active];
+}
+const savedResolution=localStorage.getItem(resolutionStorageKey);
+const validResolution=["auto","720p","2k","4k","8k"];
+resolutionSelect.value=validResolution.includes(savedResolution)?savedResolution:"auto";
+applyResolutionPreference(resolutionSelect.value);
+resolutionSelect.addEventListener("change",()=>{
+  localStorage.setItem(resolutionStorageKey,resolutionSelect.value);
+  applyResolutionPreference(resolutionSelect.value);
+});
+window.addEventListener("resize",()=>{
+  if(resolutionSelect.value==="auto")applyResolutionPreference("auto");
+});
+
 const recipeTitle=document.querySelector("#recipeTitle"), seasonTag=document.querySelector("#seasonTag"), recipeGrid=document.querySelector("#recipeGrid");
 const recipeSets={
  allYear:[["🥐","Maślane rogaliki","Delikatne, puszyste i idealne na śniadanie."],["🍰","Ciasto waniliowe","Proste ciasto z waniliową nutą."],["🥧","Tarta owocowa","Kruchy spód i sezonowe owoce."]],

@@ -18,6 +18,17 @@
       <input id="zoom" type="range" min="1" max="100" value="60">
       <small data-i18n="zoomNote">Zmienia wielkość tekstu przesuwającego się u góry.</small>
     </div>
+    <div class="resolution-box">
+      <label for="resolutionSelect">Resolution</label>
+      <select id="resolutionSelect" aria-label="Resolution">
+        <option value="auto">Auto (recommended)</option>
+        <option value="720p">720p (HD) · 1280 × 720</option>
+        <option value="2k">2K / QHD · 2560 × 1440</option>
+        <option value="4k">4K / UHD · 3840 × 2160</option>
+        <option value="8k">8K / UHD-2 · 7680 × 4320</option>
+      </select>
+      <small id="resolutionStatus" aria-live="polite">Automatic profile for this device</small>
+    </div>
     <section class="language-panel" id="languagePanel">
       <div class="language-current-row">
         <span class="language-globe">🌐</span>
@@ -44,11 +55,6 @@
         <p class="eyebrow" data-i18n="eyebrow">DOMOWE WYPIEKI • RODZINNE TRADYCJE</p>
         <h1 data-i18n="welcome">Otwórz księgę smaków</h1>
         <p data-i18n="intro">Wybierz rozdział i znajdź inspirację na każdą porę roku.</p>
-      </div>
-      <div class="candle-row" aria-label="Trzy średniowieczne świeczniki z animowanymi płomieniami">
-        <div class="candle"><span class="flame"></span><i></i><b></b></div>
-        <div class="candle tall"><span class="flame"></span><i></i><b></b></div>
-        <div class="candle"><span class="flame"></span><i></i><b></b></div>
       </div>
       <div class="book-stage">
       <div class="book-panel">
