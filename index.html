@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#21152f">
+  <title>BakingBook — Książka do pieczenia</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar" id="top">
+    <a class="brand" href="#" aria-label="BakingBook">
+      <span class="brand-icon">♨</span><span><strong>BakingBook</strong><small data-i18n="subtitle">Książka do pieczenia</small></span>
+    </a>
+    <div class="flow-wrap"><div class="flowtext" id="flowtext" data-i18n="flow">Witaj w BakingBook • Odkrywaj sprawdzone przepisy i piecz z radością • Smacznego!</div></div>
+    <div class="zoom-box">
+      <label for="zoom"><span data-i18n="zoom">Zoom</span> <b id="zoomValue">60%</b></label>
+      <input id="zoom" type="range" min="1" max="100" value="60">
+      <small data-i18n="zoomNote">Zmienia wielkość tekstu przesuwającego się u góry.</small>
+    </div>
+    <section class="language-panel" id="languagePanel">
+      <div class="language-current-row">
+        <span class="language-globe">🌐</span>
+        <div class="language-current-copy">
+          <h2 data-i18n="languageTitle">Język</h2>
+          <p data-i18n="languageHint">Wybierz język interfejsu</p>
+        </div>
+        <button class="language-current" id="currentLanguage" type="button" aria-expanded="false" aria-controls="languageChoices">
+          <span id="currentLanguageFlag">🇵🇱</span><span id="currentLanguageName">Polski</span><span class="language-arrow" id="languageArrow">▼</span>
+        </button>
+      </div>
+      <div class="language-choices" id="languageChoices" hidden>
+        <div class="tier free-tier"><h3>✓ <span data-i18n="free">FREE-TRIAL</span> <small>(12)</small></h3><div id="freeLanguages" class="language-list"></div></div>
+        <div class="tier premium-tier"><h3>♛ PREMIUM <small>(12)</small></h3><div id="premiumLanguages" class="language-list"></div><p class="premium-note" data-i18n="premiumNote">Języki Premium są zablokowane w wersji próbnej.</p></div>
+      </div>
+      <p class="language-status" id="languageStatus" aria-live="polite"></p>
+    </section>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-shade"></div>
+      <div class="hero-heading">
+        <p class="eyebrow" data-i18n="eyebrow">DOMOWE WYPIEKI • RODZINNE TRADYCJE</p>
+        <h1 data-i18n="welcome">Otwórz księgę smaków</h1>
+        <p data-i18n="intro">Wybierz rozdział i znajdź inspirację na każdą porę roku.</p>
+      </div>
+      <div class="candle-row" aria-label="Trzy średniowieczne świeczniki z animowanymi płomieniami">
+        <div class="candle"><span class="flame"></span><i></i><b></b></div>
+        <div class="candle tall"><span class="flame"></span><i></i><b></b></div>
+        <div class="candle"><span class="flame"></span><i></i><b></b></div>
+      </div>
+      <div class="book-stage">
+      <div class="book-panel">
+        <div class="book-topline"><span>✦</span><span data-i18n="bookTitle">BakingBook — moja księga przepisów</span><span>✦</span></div>
+        <div class="book-page-indicator" id="bookPageIndicator"><span>STRONA 1 / 4</span></div>
+        <div class="recipe-area">
+          <div class="recipe-heading"><div><span class="eyebrow" data-i18n="selectedChapter">WYBRANY ROZDZIAŁ</span><h2 id="recipeTitle" data-i18n="allYear">Przepisy całoroczne</h2></div><div class="recipe-actions"><span class="season-tag" id="seasonTag">☀️ LATO</span><button class="add-recipe" id="addRecipeButton" type="button" data-i18n="add">＋ ADD+</button><button class="delete-recipe" id="deleteRecipeButton" type="button" data-i18n="delete" disabled>− DELETE</button></div></div>
+          <form class="add-recipe-form" id="addRecipeForm" hidden>
+            <label><span data-i18n="newRecipeName">Nazwa receptury</span><input id="newRecipeName" maxlength="70" required data-i18n-placeholder="namePlaceholder" data-i18n-placeholder="namePlaceholder" placeholder="Np. Sernik babci"></label>
+            <label><span data-i18n="newRecipeDescription">Opis receptury</span><textarea id="newRecipeDescription" maxlength="240" rows="2" data-i18n-placeholder="descriptionPlaceholder" data-i18n-placeholder="descriptionPlaceholder" placeholder="Krótki opis lub notatka"></textarea></label>
+            <div class="form-actions"><button class="save-new-recipe" type="submit" data-i18n="saveNewRecipe">Zapisz recepturę</button><button class="cancel-new-recipe" id="cancelAddRecipe" type="button" data-i18n="cancel">Anuluj</button></div>
+          </form>
+          <div class="trial-lock-message" id="trialLockMessage" role="status" aria-live="polite" hidden>🔒 This is a „Free-Trial-Demo”, please buy „premium version”.</div>
+          <div class="recipe-grid" id="recipeGrid">
+            <article class="recipe-card"><div class="recipe-pic bread">🥐</div><div><h3 data-i18n="recipe1">Maślane rogaliki</h3><p data-i18n="recipe1desc">Delikatne, puszyste i idealne na śniadanie.</p><button class="save-recipe" data-i18n="save">♡ Zapisz</button></div></article>
+            <article class="recipe-card"><div class="recipe-pic cake">🍰</div><div><h3 data-i18n="recipe2">Ciasto waniliowe</h3><p data-i18n="recipe2desc">Proste ciasto z waniliową nutą.</p><button class="save-recipe" data-i18n="save">♡ Zapisz</button></div></article>
+            <article class="recipe-card"><div class="recipe-pic pie">🥧</div><div><h3 data-i18n="recipe3">Tarta owocowa</h3><p data-i18n="recipe3desc">Kruchy spód i sezonowe owoce.</p><button class="save-recipe" data-i18n="save">♡ Zapisz</button></div></article>
+          </div>
+        </div>
+        <button class="page-corner page-prev" id="pagePrev" type="button" aria-label="Poprzednia strona" title="Poprzednia strona"><span class="arrow-glyph">❮</span><span class="arrow-caption">POPRZEDNIA</span></button>
+        <button class="page-corner page-next" id="pageNext" type="button" aria-label="Następna strona" title="Następna strona"><span class="arrow-caption">NASTĘPNA</span><span class="arrow-glyph">❯</span></button>
+      </div>
+      <section class="tablecloth-picker" id="tableclothPicker" aria-label="Wybór obrusu">
+        <button class="cloth-toggle" id="clothToggle" type="button" aria-expanded="false" aria-controls="clothOptions">
+          <span class="cloth-toggle-icon">▧</span><span data-i18n="changeCloth">ZMIEŃ OBRUS</span><span class="cloth-toggle-arrow" id="clothToggleArrow">▼</span>
+        </button>
+        <div class="tablecloth-options" id="clothOptions" hidden>
+          <button class="cloth-option selected" type="button" data-cloth="summer" aria-pressed="true">
+            <img src="tablecloth-summer.jpg" alt="Letni obrus w słoneczniki">
+            <span data-i18n="clothSummer">1. Całoroczne – lato</span>
+          </button>
+          <button class="cloth-option" type="button" data-cloth="spring" aria-pressed="false">
+            <img src="tablecloth-spring.jpg" alt="Wiosenny obrus wielkanocny">
+            <span data-i18n="clothSpring">2. Wielkanoc – wiosna</span>
+          </button>
+          <button class="cloth-option" type="button" data-cloth="winter" aria-pressed="false">
+            <img src="tablecloth-winter.jpg" alt="Zimowy obrus bożonarodzeniowy">
+            <span data-i18n="clothWinter">3. Wigilia – zima</span>
+          </button>
+          <button class="cloth-option" type="button" data-cloth="autumn" aria-pressed="false">
+            <img src="tablecloth-autumn.jpg" alt="Jesienny obrus z liśćmi">
+            <span data-i18n="clothAutumn">4. Ulubione – jesień</span>
+          </button>
+        </div>
+      </section>
+      </div>
+    </section>
+
+
+  </main>
+
+  <footer>
+    <div class="footer-main"><span>© 2026 Robert Kroll</span><span class="version">version: 0.1</span>
+      <a class="linkedin" href="https://www.linkedin.com/in/robert-kroll-41583727b/" target="_blank" rel="noopener noreferrer">in&nbsp; LinkedIn</a>
+    </div>
+    <button class="top-button" id="topButton">↑ TOP ↑</button>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
